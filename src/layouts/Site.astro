@@ -1,0 +1,59 @@
+---
+import '../styles.css';
+import { github } from '../tools';
+
+interface Props {
+  title: string;
+  description: string;
+  repo?: string;
+}
+
+const { title, description, repo } = Astro.props;
+const home = repo ? '/' : '';
+---
+
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf9f2" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href={home || '#top'}>
+          <img src="/mark.svg" alt="" width="43" height="45" />
+          Matato Labs
+        </a>
+        <a class="jump" href={`${home}#tools`}>Our tools</a>
+        <a class="button github" href={repo ? `${github}/${repo}` : github}>
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.93-.89-1.18-.89-1.18-.72-.49.06-.48.06-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" />
+          </svg>
+          GitHub
+          <svg class="arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+        </a>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer>
+      <div class="wrap">
+        <small>© {new Date().getFullYear()} Matato Labs</small>
+        <a class="jump" href="#top">Back to top
+          <svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+            <path d="M12 21V4m7 7-7-7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

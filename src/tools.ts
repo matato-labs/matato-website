@@ -1,0 +1,20 @@
+export const github = 'https://github.com/matato-labs';
+export const tools = [
+  {
+    name: 'Matato Pi',
+    repo: 'matato-pi',
+    description: 'Build a team of AI bots in a local Pi workspace. Give each bot a role, schedule recurring tasks, and connect them to Discord or Telegram.',
+  },
+  {
+    name: 'Matis',
+    repo: 'matis',
+    description: 'Map the dependencies in a local codebase. Trace what a change could affect, spot circular imports, and check your architecture rules.',
+  },
+  {
+    name: 'Matato Testing',
+    repo: 'matato-testing',
+    description: 'Plan tests with a coding agent, then replay them without one. Check HTTP, WebSocket, and browser flows against the same saved steps.',
+  },
+] as const;
+
+export type ToolId = typeof tools[number]['repo'];

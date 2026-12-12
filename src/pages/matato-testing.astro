@@ -1,0 +1,95 @@
+---
+import Guide from '../layouts/Guide.astro';
+---
+
+<Guide
+  repo="matato-testing"
+  intro="Plan a test with an AI agent, review the steps, then replay them without the agent. Matato Testing checks HTTP, WebSocket, and browser flows."
+  problem="A decline message doesn’t prove the cart survived."
+  docs={[
+    ['Install the CLI and read reports', '/blob/main/skills/matato-testing/references/cli.md'],
+    ['Explore the checkout example', '/tree/main/examples/pilot'],
+    ['Write HTTP and WebSocket scenarios', '/blob/main/skills/matato-testing/references/http-suites.md'],
+    ['Set up interactive browser tests', '/blob/main/skills/matato-testing/references/interactive-browser.md'],
+    ['Plan a suite in Pi', '/blob/main/skills/matato-testing/SKILL.md'],
+  ]}
+>
+  <Fragment slot="why">
+    <p>A checkout page can show “Payment declined” and still lose every item in the cart.
+      To catch that bug, a test needs to check both the response and what the customer can
+      do next.</p>
+    <p>Describe those expectations once. Save the requests and assertions alongside your code
+      so another developer can run exactly the same checks after changing checkout.</p>
+  </Fragment>
+
+  <Fragment slot="how">
+    <p>Write a <code>suite.json</code> file yourself or ask Pi to draft one. Each scenario
+      describes the actions to take, the results to expect, and any cleanup. The CLI reads
+      the saved steps in order. It never asks an agent to invent new ones during replay.</p>
+    <p>The sample shop includes two scenarios. Each creates a cart, captures its ID,
+      attempts checkout, reads the same cart back, and removes it.</p>
+    <table aria-label="Expected results in the checkout example">
+      <thead>
+        <tr><th>Payment</th><th>Checkout response</th><th>Cart after checkout</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Approved</td><td>201, order accepted</td><td>Order recorded</td></tr>
+        <tr><td>Declined</td><td>422, payment declined</td><td>Still open</td></tr>
+      </tbody>
+    </table>
+    <p>The second test passes when the server rejects the payment <strong>and</strong> leaves
+      the cart open. An unexpected success counts as a failure, too.</p>
+  </Fragment>
+
+  <Fragment slot="start">
+    <h3>1. Install the runner</h3>
+    <p>To try the sample shop on Linux or macOS, use Git and Rust 1.95 or newer.
+      These commands install the CLI from source. Make sure Cargo’s binary directory is on your PATH.</p>
+    <pre><code>git clone https://github.com/matato-labs/matato-testing.git
+cd matato-testing
+cargo install --path crates/matato-testing --locked</code></pre>
+
+    <h3>2. Inspect the saved test</h3>
+    <p>From the cloned repository, switch to the pilot project. The <code>describe</code>
+      command lists the scenarios, steps, and cleanup without contacting a server.</p>
+    <pre><code>cd examples/pilot
+matato-testing describe --id order-flow</code></pre>
+    <p>Look for <code>order.accepted</code> and <code>order.payment-declined</code>.
+      You don’t need an AI account, real payment details, or a browser for this HTTP example.</p>
+
+    <h3>3. Run the sample shop</h3>
+    <p>Start the disposable, in-memory shop in the same terminal. Leave it running.</p>
+    <pre><code>cargo run --locked</code></pre>
+    <p>Open a second terminal in <code>matato-testing/examples/pilot</code>.
+      Confirm the shop started on port 18765. Only run trusted suites on a test instance you
+      control: replay sends real requests and can change data.</p>
+    <pre><code>matato-testing execute --id order-flow --origin http://127.0.0.1:18765
+matato-testing report</code></pre>
+    <p>Expect both scenarios to pass. Open the HTML file printed by <code>report</code>
+      to see the paths and results. The CLI replaces <code>.matato-testing/results/latest.json</code>
+      on each run. Keep the results directory out of Git.</p>
+
+    <h3>4. See a failure on purpose</h3>
+    <p>Stop the shop with <kbd>Ctrl+C</kbd> in the first terminal. Restart it with the
+      sample’s built-in fault:</p>
+    <pre><code>PILOT_ASSERTION_FAILURE=1 cargo run --locked</code></pre>
+    <p>Repeat the execute and report commands in the second terminal. The approved payment
+      now returns the wrong text. That scenario should fail while the declined payment still
+      passes. Stop the shop when you finish.</p>
+
+    <h3>5. Test your own app</h3>
+    <p>To draft a test with Pi, open a terminal in your own project. Review the Matato Testing
+      package before loading it, then replace the path below with the absolute path to your clone.</p>
+    <pre><code>pi -e /absolute/path/to/matato-testing</code></pre>
+    <p>Inside Pi, describe the outcome and the state that must stay unchanged. For example:</p>
+    <div class="example">
+      <p>/matato-testing plan Test checkout over HTTP. When payment is declined, check that
+        the original cart still contains the same items. Use synthetic data and clean up the cart.</p>
+    </div>
+    <p>Review the saved scenario in <code>.matato-testing/scenarios/</code> with
+      <code>matato-testing describe --id your-id</code>. Keep request paths in the file and
+      supply the test server with <code>--origin</code> only when you’re ready to execute.</p>
+    <p>Browser replay requires Linux, a separate browser, and a compatible driver.
+      See the browser guide below for the exact versions and setup.</p>
+  </Fragment>
+</Guide>

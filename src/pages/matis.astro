@@ -1,0 +1,84 @@
+---
+import Guide from '../layouts/Guide.astro';
+---
+
+<Guide
+  repo="matis"
+  intro="See what depends on a file before you change it. Matis maps your code locally and checks the rules you want every pull request to follow."
+  problem="What else changes if you move this file?"
+  docs={[
+    ['Languages and analysis limits', '#what-it-analyzes'],
+    ['Choose checks and run them in CI', '/blob/main/docs/how-to-use.md'],
+    ['Understand and fix findings', '/blob/main/docs/check-fixes.md'],
+    ['Explore the graph in the dashboard', '#web-ui'],
+    ['Test your tests with mutations', '/blob/main/matis-rust/MUTATION_RUNNER.md'],
+  ]}
+>
+  <Fragment slot="why">
+    <p>You’re moving the cart database to a new storage system. You expect to update the checkout
+      service, but a payment screen also reads the cart directly. A search for the service name
+      would miss that shortcut.</p>
+    <p>Matis shows which files depend on storage. Once you remove the shortcut, you can make
+      it a project rule so the next pull request doesn’t bring it back.</p>
+  </Fragment>
+
+  <Fragment slot="how">
+    <p>Matis parses source files with Tree-sitter. It connects the imports and calls it can
+      resolve inside your repository, then counts dependencies and measures code complexity.
+      A report and a check answer different questions:</p>
+    <p><strong>What’s connected?</strong> <code>matis report</code> shows measurements. Look at
+      <strong>fan-in</strong> for the number of files that depend directly on a file. Look at
+      <strong>change impact</strong> for the wider set of direct and indirect dependents.</p>
+    <p><strong>What’s allowed?</strong> <code>matis check</code> compares the project with
+      limits and rules. For checkout, you might allow only the service to talk to storage
+      on behalf of the UI.</p>
+    <div class="example">
+      <p><strong>Flag this shortcut</strong><br />Payment screen → Cart storage</p>
+      <p><strong>Allow this path</strong><br />Payment screen → Checkout service → Cart storage</p>
+    </div>
+    <p>Both paths can be affected by a storage change. Only the first has a direct dependency
+      from the UI to storage. That distinction lets you enforce the boundary without blocking checkout.</p>
+  </Fragment>
+
+  <Fragment slot="start">
+    <h3>1. Install the CLI</h3>
+    <p>Install Git and the <a href="https://rustup.rs/">stable Rust toolchain</a>.
+      Make sure Cargo’s binary directory, usually <code>~/.cargo/bin</code>, is on your PATH.</p>
+    <pre><code>git clone https://github.com/matato-labs/matis.git
+cd matis
+cargo install --path matis-rust --locked --bins</code></pre>
+
+    <h3>2. Read your first report</h3>
+    <p>Open a terminal at the root of the project you want to analyze. Run the report over
+      the whole project so it can find callers outside the folder you’re editing.</p>
+    <pre><code>matis report -f .</code></pre>
+    <p>Start with a file you plan to change. Check its direct dependents and any circular imports.
+      Add <code>--format json</code> for a script or coding agent. Reports and checks read current
+      files without a database by default.</p>
+
+    <h3>3. Turn a boundary into a check</h3>
+    <p>Add this rule to <code>matis.json</code> at your project root. Adjust both patterns to
+      match your folders. If you already have rules, append the entry to the existing list.</p>
+    <pre is:raw><code>{
+  "forbiddenDependencies": [
+    {
+      "from": ["src/ui/**"],
+      "to": ["src/storage/**"],
+      "message": "Use the checkout service."
+    }
+  ]
+}</code></pre>
+    <pre><code>matis check -f .</code></pre>
+    <p>The check flags direct, resolved imports across that boundary, including type-only
+      imports. Move storage access into the service and run the check again. Other default
+      limits still apply. Exit code <code>0</code> means the checks passed; <code>1</code> means findings remain.</p>
+
+    <h3>4. Explore the graph</h3>
+    <p>For a visual walkthrough, install Bun and follow the
+      <a href="https://github.com/matato-labs/matis#web-ui">dashboard setup</a>. Run
+      <code>matis-migrate</code> before the first index, then <code>matis index -f .</code>
+      in the target project. Reindex after edits and refresh the dashboard.</p>
+    <p>Static analysis can miss relationships that only appear at runtime. Use the graph to choose
+      what to test, then run those tests.</p>
+  </Fragment>
+</Guide>
