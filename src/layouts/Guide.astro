@@ -12,7 +12,7 @@ interface Props {
 
 const { repo, intro, problem, docs } = Astro.props;
 const index = tools.findIndex(tool => tool.repo === repo);
-const { name } = tools[index];
+const { name, icon } = tools[index];
 const next = tools[(index + 1) % tools.length];
 ---
 
@@ -32,7 +32,7 @@ const next = tools[(index + 1) % tools.length];
           <a class="jump" href="#docs">Documentation</a>
         </div>
       </div>
-      <img src={`/${repo}.svg`} alt="" width="190" height="144" />
+      <img src={icon} alt="" width="190" height="144" />
     </div>
 
     <div class="manual">
@@ -73,7 +73,7 @@ const next = tools[(index + 1) % tools.length];
     <div class="bottom-links">
       <a class="jump" href="/#tools"><span aria-hidden="true">←</span> All tools</a>
       <a class="jump" href={`/${next.repo}/`}>
-        <img src={`/${next.repo}.svg`} alt="" width="72" height="55" />
+        <img src={next.icon} alt="" width="72" height="55" />
         Next up, {next.name} <span aria-hidden="true">→</span>
       </a>
     </div>
