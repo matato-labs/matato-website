@@ -1,0 +1,106 @@
+{
+  "kind": "interactive_browser",
+  "id": "website-ui",
+  "scenarios": [
+    {
+      "id": "home-catalog",
+      "description": "Start at home. Check the hero, tool catalog and GitHub links without leaving the site. Read only; no cleanup.",
+      "steps": [
+        {"id": "open", "action": "navigate", "path": "/"},
+        {"id": "home", "action": "assert_url", "path": "/"},
+        {"id": "hero", "action": "assert_visible", "selector": {"role": "heading", "name": "Experimental coding tools."}},
+        {"id": "explore", "action": "assert_visible", "selector": {"role": "link", "name": "Explore tools"}},
+        {"id": "catalog", "action": "assert_visible", "selector": {"role": "heading", "name": "Our tools"}},
+        {"id": "matato-pi", "action": "assert_visible", "selector": {"role": "link", "name": "Matato Pi"}},
+        {"id": "matis", "action": "assert_visible", "selector": {"role": "link", "name": "Matis"}},
+        {"id": "matato-testing", "action": "assert_visible", "selector": {"role": "link", "name": "Matato Testing"}},
+        {"id": "organization", "action": "assert_visible", "selector": {"role": "link", "name": "GitHub"}},
+        {"id": "skills", "action": "assert_visible", "selector": {"role": "link", "name": "Matato Skills on GitHub"}},
+        {"id": "top", "action": "assert_visible", "selector": {"role": "link", "name": "Back to top"}}
+      ]
+    },
+    {
+      "id": "open-matato-pi",
+      "description": "Start at home, open Matato Pi from its card and check all four guide sections. Return via the site name. No writes or cleanup.",
+      "steps": [
+        {"id": "open", "action": "navigate", "path": "/"},
+        {"id": "catalog", "action": "assert_visible", "selector": {"role": "heading", "name": "Our tools"}},
+        {"id": "open-card", "action": "click", "selector": {"role": "link", "name": "Matato Pi"}},
+        {"id": "guide-path", "action": "assert_url", "path": "/matato-pi/"},
+        {"id": "guide", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato Pi"}},
+        {"id": "problem", "action": "assert_visible", "selector": {"role": "heading", "name": "Why explain the same job every week?"}},
+        {"id": "how", "action": "assert_visible", "selector": {"role": "heading", "name": "How it works"}},
+        {"id": "start", "action": "assert_visible", "selector": {"role": "heading", "name": "Get started"}},
+        {"id": "last-step", "action": "assert_visible", "selector": {"role": "heading", "name": "4. Schedule a recurring task"}},
+        {"id": "docs", "action": "assert_visible", "selector": {"role": "heading", "name": "Documentation"}},
+        {"id": "reference", "action": "assert_visible", "selector": {"role": "link", "name": "Download Matato Pi"}},
+        {"id": "repository", "action": "assert_visible", "selector": {"role": "link", "name": "GitHub"}},
+        {"id": "all-tools", "action": "assert_visible", "selector": {"role": "link", "name": "All tools"}},
+        {"id": "return-home", "action": "click", "selector": {"role": "link", "name": "Matato Labs"}},
+        {"id": "home-path", "action": "assert_url", "path": "/"},
+        {"id": "hero", "action": "assert_visible", "selector": {"role": "heading", "name": "Experimental coding tools."}}
+      ]
+    },
+    {
+      "id": "open-matis",
+      "description": "Start at home, open Matis from its card and check all four guide sections. Return via the site name. No writes or cleanup.",
+      "steps": [
+        {"id": "open", "action": "navigate", "path": "/"},
+        {"id": "catalog", "action": "assert_visible", "selector": {"role": "heading", "name": "Our tools"}},
+        {"id": "open-card", "action": "click", "selector": {"role": "link", "name": "Matis"}},
+        {"id": "guide-path", "action": "assert_url", "path": "/matis/"},
+        {"id": "guide", "action": "assert_visible", "selector": {"role": "heading", "name": "Matis"}},
+        {"id": "problem", "action": "assert_visible", "selector": {"role": "heading", "name": "What else changes if you move this file?"}},
+        {"id": "how", "action": "assert_visible", "selector": {"role": "heading", "name": "How it works"}},
+        {"id": "start", "action": "assert_visible", "selector": {"role": "heading", "name": "Get started"}},
+        {"id": "last-step", "action": "assert_visible", "selector": {"role": "heading", "name": "4. Explore the graph"}},
+        {"id": "docs", "action": "assert_visible", "selector": {"role": "heading", "name": "Documentation"}},
+        {"id": "reference", "action": "assert_visible", "selector": {"role": "link", "name": "Languages and analysis limits"}},
+        {"id": "repository", "action": "assert_visible", "selector": {"role": "link", "name": "GitHub"}},
+        {"id": "all-tools", "action": "assert_visible", "selector": {"role": "link", "name": "All tools"}},
+        {"id": "return-home", "action": "click", "selector": {"role": "link", "name": "Matato Labs"}},
+        {"id": "home-path", "action": "assert_url", "path": "/"},
+        {"id": "hero", "action": "assert_visible", "selector": {"role": "heading", "name": "Experimental coding tools."}}
+      ]
+    },
+    {
+      "id": "open-matato-testing",
+      "description": "Start at home, open Matato Testing from its card and check all four guide sections. Return via the site name. No writes or cleanup.",
+      "steps": [
+        {"id": "open", "action": "navigate", "path": "/"},
+        {"id": "catalog", "action": "assert_visible", "selector": {"role": "heading", "name": "Our tools"}},
+        {"id": "open-card", "action": "click", "selector": {"role": "link", "name": "Matato Testing"}},
+        {"id": "guide-path", "action": "assert_url", "path": "/matato-testing/"},
+        {"id": "guide", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato Testing"}},
+        {"id": "problem", "action": "assert_visible", "selector": {"role": "heading", "name": "A decline message doesn’t prove the cart survived."}},
+        {"id": "how", "action": "assert_visible", "selector": {"role": "heading", "name": "How it works"}},
+        {"id": "start", "action": "assert_visible", "selector": {"role": "heading", "name": "Get started"}},
+        {"id": "last-step", "action": "assert_visible", "selector": {"role": "heading", "name": "5. Test your own app"}},
+        {"id": "docs", "action": "assert_visible", "selector": {"role": "heading", "name": "Documentation"}},
+        {"id": "reference", "action": "assert_visible", "selector": {"role": "link", "name": "Set up interactive browser tests"}},
+        {"id": "repository", "action": "assert_visible", "selector": {"role": "link", "name": "GitHub"}},
+        {"id": "all-tools", "action": "assert_visible", "selector": {"role": "link", "name": "All tools"}},
+        {"id": "return-home", "action": "click", "selector": {"role": "link", "name": "Matato Labs"}},
+        {"id": "home-path", "action": "assert_url", "path": "/"},
+        {"id": "hero", "action": "assert_visible", "selector": {"role": "heading", "name": "Experimental coding tools."}}
+      ]
+    },
+    {
+      "id": "guide-cycle",
+      "description": "Open Matato Pi directly. Follow each Next up link, including the last guide back to the first. No writes or cleanup.",
+      "steps": [
+        {"id": "open", "action": "navigate", "path": "/matato-pi/"},
+        {"id": "first", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato Pi"}},
+        {"id": "next-matis", "action": "click", "selector": {"role": "link", "name": "Next up, Matis"}},
+        {"id": "path-matis", "action": "assert_url", "path": "/matis/"},
+        {"id": "title-matis", "action": "assert_visible", "selector": {"role": "heading", "name": "Matis"}},
+        {"id": "next-matato-testing", "action": "click", "selector": {"role": "link", "name": "Next up, Matato Testing"}},
+        {"id": "path-matato-testing", "action": "assert_url", "path": "/matato-testing/"},
+        {"id": "title-matato-testing", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato Testing"}},
+        {"id": "next-matato-pi", "action": "click", "selector": {"role": "link", "name": "Next up, Matato Pi"}},
+        {"id": "path-matato-pi", "action": "assert_url", "path": "/matato-pi/"},
+        {"id": "title-matato-pi", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato Pi"}}
+      ]
+    }
+  ]
+}
