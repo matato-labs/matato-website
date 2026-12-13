@@ -1,6 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
-import { tools } from '../tools';
+import { github, tools } from '../tools';
 ---
 
 <Site
@@ -51,6 +51,12 @@ import { tools } from '../tools';
           </li>
         ))}
       </ul>
+      <a class="jump" href={`${github}/matato-skills`}>
+        Matato Skills on GitHub
+        <svg class="arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg>
+      </a>
     </section>
   </main>
 </Site>
