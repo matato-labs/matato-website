@@ -37,7 +37,7 @@ header nav, footer .wrap {
   letter-spacing: -.05em;
 }
 
-.brand img { width: 1.4em; transform: rotate(-10deg); }
+.brand img { width: 2.32em; }
 .jump, .button {
   display: inline-flex;
   align-items: center;
