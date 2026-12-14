@@ -1,6 +1,6 @@
 ---
 import Site from './Site.astro';
-import { github, tools, type ToolId } from '../tools';
+import { documentation, tools, type ToolId } from '../tools';
 import '../guide.css';
 
 interface Props {
@@ -10,10 +10,15 @@ interface Props {
   docs: [string, string][];
 }
 
-const { repo, intro, problem, docs } = Astro.props;
+const { repo, intro, problem, docs: topics } = Astro.props;
 const index = tools.findIndex(tool => tool.repo === repo);
 const { name, icon } = tools[index];
 const next = tools[(index + 1) % tools.length];
+const docs = [
+  [`All ${name} documentation`, 'index'],
+  ...topics,
+  ['Troubleshooting', 'troubleshooting'],
+];
 ---
 
 <Site title={`${name} guide | Matato Labs`} description={intro} repo={repo}>
@@ -58,8 +63,8 @@ const next = tools[(index + 1) % tools.length];
         </section>
         <section id="docs">
           <h2>Documentation</h2>
-          {docs.map(([title, path]) => (
-            <a href={`${github}/${repo}${path}`}>
+          {docs.map(([title, topic]) => (
+            <a href={documentation(repo, topic)}>
               {title}
               <svg class="arrow" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24">
                 <path d="M5 19 19 5M6 5h13v13" />

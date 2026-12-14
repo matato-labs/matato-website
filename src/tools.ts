@@ -21,3 +21,7 @@ export const tools = [
 ] as const;
 
 export type ToolId = typeof tools[number]['repo'];
+
+export function documentation(repo: ToolId | 'matato-skills' | 'matato-website', topic = 'index') {
+  return `${github}/${repo}/blob/main/docs/${topic}.md`;
+}
