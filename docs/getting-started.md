@@ -1,30 +1,16 @@
 # Get started
 
-Run a local copy of the website. You do not need to install the tools in the catalog.
+Select **Explore tools** on the home page. Choose a tool by the task you want to complete.
 
-## Before you start
+| Task | Tool documentation |
+| --- | --- |
+| Give a bot a recurring task | [Matato Pi](https://github.com/matato-labs/matato-pi/blob/main/docs/index.md) |
+| Trace dependencies before changing code | [Matis](https://github.com/matato-labs/matis/blob/main/docs/index.md) |
+| Replay a saved test scenario | [Matato Testing](https://github.com/matato-labs/matato-testing/blob/main/docs/index.md) |
+| Add reusable instructions to Pi | [Matato Skills](https://github.com/matato-labs/matato-skills/blob/main/docs/index.md) |
 
-Install Git, Node.js, and npm. The locked version of Astro requires Node.js 22.23.4 or later and npm 9.6.5 or later. Use a current Node.js LTS release.
+On a tool page, select **Get started** for a worked example. Select **Documentation** for specific topics or open the first link for the complete index on GitHub. Matato Skills links directly to its index from the catalog.
 
-## Start the site
-
-If you already have a checkout, open its root directory and skip the first two commands.
-
-```sh
-git clone https://github.com/matato-labs/matato-website.git
-cd matato-website
-npm ci
-npm run dev -- --host 127.0.0.1
-```
-
-Open the local URL that Astro prints. Keep the terminal open while you work.
-
-## Check a guide
-
-1. Select **Explore tools**, then **Matis**. The address should end in `/matis/`.
-2. Select **Get started**. The page should move to the installation steps.
-3. Select **Documentation**, then **All Matis documentation**. GitHub should show the Matis documentation index, not the website source.
-
-Press Ctrl+C to stop a foreground server. If Astro started in the background, run `npm run dev -- stop` from this checkout. To check a production build, follow [Development](development.md).
+Choose **All tools** at the bottom of a guide to return to the catalog.
 
 [Documentation index](index.md)

@@ -11,7 +11,6 @@ import Guide from '../layouts/Guide.astro';
     ['Configure bots and MCP servers', 'bots'],
     ['Schedule tasks and receive webhooks', 'automations'],
     ['Connect Discord or Telegram', 'channels'],
-    ['Build and run from source', 'development'],
   ]}
 >
   <Fragment slot="why">
@@ -48,13 +47,9 @@ import Guide from '../layouts/Guide.astro';
 pi</code></pre>
 
     <h3>2. Open Matato Pi</h3>
-    <p>Use a compatible <a href="https://github.com/matato-labs/matato-pi/releases">desktop release</a>,
-      or run the web app from source with Git and npm:</p>
-    <pre><code>git clone https://github.com/matato-labs/matato-pi.git
-cd matato-pi
-npm ci
-npm run build
-npm run backend</code></pre>
+    <p>Download a compatible <a href="https://github.com/matato-labs/matato-pi/releases">desktop release</a> and open Matato Pi.
+      To use a browser instead, close the desktop app and run <code>matato-pi backend</code>
+      from an installation that provides the command.</p>
     <p>For the web app, open <code>http://127.0.0.1:4000</code>. Keep it private: the API has
       no user login. Run only one app at a time against the same data directory.</p>
 
