@@ -7,11 +7,11 @@ import Guide from '../layouts/Guide.astro';
   intro="See what depends on a file before you change it. Matis maps your code locally and checks the rules you want every pull request to follow."
   problem="What else changes if you move this file?"
   docs={[
-    ['Languages and analysis limits', '#what-it-analyzes'],
-    ['Choose checks and run them in CI', '/blob/main/docs/how-to-use.md'],
-    ['Understand and fix findings', '/blob/main/docs/check-fixes.md'],
-    ['Explore the graph in the dashboard', '#web-ui'],
-    ['Test your tests with mutations', '/blob/main/matis-rust/MUTATION_RUNNER.md'],
+    ['Install Matis and run a check', 'getting-started'],
+    ['Choose checks and run them in CI', 'how-to-use'],
+    ['Understand and fix findings', 'check-fixes'],
+    ['Explore the offline graph', 'graph'],
+    ['Test your tests with mutations', 'mutation-testing'],
   ]}
 >
   <Fragment slot="why">
@@ -71,13 +71,15 @@ cargo install --path matis-rust --locked --bins</code></pre>
     <pre><code>matis check -f .</code></pre>
     <p>The check flags direct, resolved imports across that boundary, including type-only
       imports. Move storage access into the service and run the check again. Other default
-      limits still apply. Exit code <code>0</code> means the checks passed; <code>1</code> means findings remain.</p>
+      limits still apply. Exit code <code>0</code> means the checks passed; <code>1</code> can indicate findings or a command failure. Check the output to tell them apart.</p>
 
     <h3>4. Explore the graph</h3>
-    <p>For a visual walkthrough, install Bun and follow the
-      <a href="https://github.com/matato-labs/matis#web-ui">dashboard setup</a>. Run
-      <code>matis-migrate</code> before the first index, then <code>matis index -f .</code>
-      in the target project. Reindex after edits and refresh the dashboard.</p>
+    <p>From the project root, run the command below to open an offline graph in your browser.
+      It replaces <code>matis.graph.html</code> in the current directory. The file contains
+      project details, so check what you share.</p>
+    <pre><code>matis graph html -f . --open</code></pre>
+    <p>Select the cart storage file to see which files depend on it. Run the command again
+      after you change the code.</p>
     <p>Static analysis can miss relationships that only appear at runtime. Use the graph to choose
       what to test, then run those tests.</p>
   </Fragment>

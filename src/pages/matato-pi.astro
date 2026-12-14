@@ -7,10 +7,10 @@ import Guide from '../layouts/Guide.astro';
   intro="Give each recurring task its own AI bot. Matato Pi keeps the bot’s instructions, conversations, and schedule together in a local workspace."
   problem="Why explain the same job every week?"
   docs={[
-    ['Download Matato Pi', '/releases'],
-    ['Installation and launch options', '#install-and-run'],
-    ['Connect an MCP server to your bots', '#mcp-configuration-for-matato-bots'],
-    ['Build and run from source', '#run-from-source'],
+    ['Install and run Matato Pi', 'getting-started'],
+    ['Configure bots and MCP servers', 'bots'],
+    ['Schedule tasks and receive webhooks', 'automations'],
+    ['Connect Discord or Telegram', 'channels'],
   ]}
 >
   <Fragment slot="why">
@@ -47,26 +47,22 @@ import Guide from '../layouts/Guide.astro';
 pi</code></pre>
 
     <h3>2. Open Matato Pi</h3>
-    <p>Use a compatible <a href="https://github.com/matato-labs/matato-pi/releases">desktop release</a>,
-      or run the web app from source with Git and npm:</p>
-    <pre><code>git clone https://github.com/matato-labs/matato-pi.git
-cd matato-pi
-npm ci
-npm run build
-npm run backend</code></pre>
+    <p>Download a compatible <a href="https://github.com/matato-labs/matato-pi/releases">desktop release</a> and open Matato Pi.
+      To use a browser instead, close the desktop app and run <code>matato-pi backend</code>
+      from an installation that provides the command.</p>
     <p>For the web app, open <code>http://127.0.0.1:4000</code>. Keep it private: the API has
       no user login. Run only one app at a time against the same data directory.</p>
 
     <h3>3. Create your first bot</h3>
-    <p>In <strong>Bot settings</strong>, choose <strong>New bot</strong>. Enter a name, set
-      the role to “Release writer,” and paste the instructions above. Choose <strong>Save bot</strong>.
-      Start a conversation and send the checkout example. Check that the draft describes the retry
+    <p>Choose <strong>Create a bot</strong>. Enter a name, paste the instructions above, and
+      select a model your provider supports. Choose <strong>Save bot</strong>.
+      Open the bot in <strong>Conversations</strong> and send the checkout example. Check that the draft describes the retry
       without inventing a refund or a successful payment.</p>
 
     <h3>4. Schedule a recurring task</h3>
     <p>Choose <strong>New automation</strong> for this bot. Name it “Friday release check,”
       choose <strong>Every week</strong>, and set Friday and a time. Check the displayed time zone.</p>
-    <p>Each run gets its own conversation. Include the inputs in the automation prompt or tell
+    <p>Each run starts without prior chat history. The result appears in the bot’s conversation. Include the inputs in the automation prompt or tell
       the bot where it can read them. For a first run, reuse the checkout example. Select
       <strong>Enabled</strong>, save, and leave the app running at the scheduled time.</p>
     <p>Once the draft is useful, you can connect Discord or Telegram, or have another bot review it.</p>
