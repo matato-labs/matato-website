@@ -18,10 +18,16 @@ export const tools = [
     icon: '/matato-testing.svg',
     description: 'Plan tests with a coding agent, then replay them without one. Check HTTP, WebSocket, and browser flows against the same saved steps.',
   },
+  {
+    name: 'Matato Skills',
+    repo: 'matato-skills',
+    icon: '/matato-skills.svg',
+    description: 'Give Pi reusable instructions for coding tasks. Trace a design decision, review a patch, or check a browser flow with a single command.',
+  },
 ] as const;
 
 export type ToolId = typeof tools[number]['repo'];
 
-export function documentation(repo: ToolId | 'matato-skills' | 'matato-website', topic = 'index') {
+export function documentation(repo: ToolId | 'matato-website', topic = 'index') {
   return `${github}/${repo}/blob/main/docs/${topic}.md`;
 }
