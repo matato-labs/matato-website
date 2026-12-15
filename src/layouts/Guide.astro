@@ -7,10 +7,11 @@ interface Props {
   repo: ToolId;
   intro: string;
   problem: string;
+  howTitle?: string;
   docs: [string, string][];
 }
 
-const { repo, intro, problem, docs: topics } = Astro.props;
+const { repo, intro, problem, howTitle = 'How it works', docs: topics } = Astro.props;
 const index = tools.findIndex(tool => tool.repo === repo);
 const { name, icon } = tools[index];
 const next = tools[(index + 1) % tools.length];
@@ -44,7 +45,7 @@ const docs = [
       <nav aria-label="In this guide">
         <strong>In this guide</strong>
         <a href="#why">The problem</a>
-        <a href="#how">How it works</a>
+        <a href="#how">{howTitle}</a>
         <a href="#start">Get started</a>
         <a href="#docs">Documentation</a>
       </nav>
@@ -54,7 +55,7 @@ const docs = [
           <slot name="why" />
         </section>
         <section id="how">
-          <h2>How it works</h2>
+          <h2>{howTitle}</h2>
           <slot name="how" />
         </section>
         <section id="start">

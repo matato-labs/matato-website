@@ -5,7 +5,7 @@ import { documentation, tools } from '../tools';
 
 <Site
   title="Matato Labs | Experimental coding tools"
-  description="Explore Matato Pi, Matis, and Matato Testing. Work with AI bots, map code dependencies, and run repeatable tests."
+  description="Explore Matato Pi, Matis, Matato Testing, and Matato Skills. Work with AI bots, map code dependencies, and run repeatable tests."
 >
   <main class="wrap">
     <div class="hero">
@@ -52,17 +52,12 @@ import { documentation, tools } from '../tools';
         ))}
       </ul>
       <div class="more-docs">
-        {[
-          ['Matato Skills documentation', documentation('matato-skills')],
-          ['Website documentation', documentation('matato-website')],
-        ].map(([label, url]) => (
-          <a class="jump" href={url}>
-            {label}
-            <svg class="arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24">
-              <path d="M5 19 19 5M6 5h13v13" />
-            </svg>
-          </a>
-        ))}
+        <a class="jump" href={documentation('matato-website')}>
+          Website documentation
+          <svg class="arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+        </a>
       </div>
     </section>
   </main>

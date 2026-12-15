@@ -1,0 +1,105 @@
+---
+import Guide from '../layouts/Guide.astro';
+
+const groups = [
+  {
+    title: 'Understand the code',
+    skills: [
+      ['explain', 'Draws a diagram and adds short notes to show how the parts of a system fit together.'],
+      ['explain-extensive', 'Walks through a pull request or implementation in detail so you can follow the logic step by step.'],
+      ['deep-dive', 'Traces a specific question through the code and points to the files and tests that support the answer.'],
+      ['why', 'Looks for evidence of why the code works a particular way, including the history behind a decision.'],
+      ['web-search', 'Searches the web for current facts when the answer lies outside the repository.'],
+    ],
+  },
+  {
+    title: 'Plan and review changes',
+    skills: [
+      ['gathering', 'Asks one question at a time to turn a rough idea into a feature brief, then plans and implements it.'],
+      ['review', 'Checks a patch for bugs, regressions, missing tests, and unnecessary complexity without editing files.'],
+      ['simplify', 'Edits a patch to remove unnecessary complexity while preserving its behavior.'],
+      ['interactive-pr-comment-resolver', 'Walks through pull request comments with you and asks for approval before applying fixes.'],
+    ],
+  },
+  {
+    title: 'Test behavior',
+    skills: [
+      ['browser-testing', 'Runs one user flow in a local Brave browser and captures a screenshot, console errors, and network activity.'],
+      ['bdd-view', 'Compares Cucumber scenarios with production code. Builds an offline tree and glossary to reveal missing cases and inconsistent terms.'],
+      ['verify-undeterministic', 'Tries common flows and edge cases, then delegates fixes for failures. Use synthetic data in an approved test environment.'],
+      ['eval', 'Runs the same task with and without a skill and puts the results side by side in an HTML report.'],
+    ],
+  },
+  {
+    title: 'Validate a change',
+    skills: [
+      ['change-validation', 'Coordinates the next three checks and collects their evidence. The specialists can edit files to fix problems.'],
+      ['acceptance-criteria-validation', 'Checks the implementation against each requirement and fixes gaps.'],
+      ['general-change-review', 'Reviews the change independently and fixes defects it finds. Unlike review, it edits files.'],
+      ['mutation-testing-validation', 'Temporarily changes one behavior at a time to see whether the tests catch the error, then restores the behavior.'],
+      ['quality-checks-validation', 'Runs separately to check dependencies and code complexity and fix issues.'],
+    ],
+  },
+];
+---
+
+<Guide
+  repo="matato-skills"
+  intro="A skill gives Pi a set of instructions for a specific task. Pick a skill, tell Pi what to work on, and set limits on what it can change."
+  problem="Do you want a review or a fix?"
+  howTitle="Choose a skill"
+  docs={[
+    ['Install Matato Skills', 'getting-started'],
+    ['Skill permissions and usage', 'skills'],
+    ['Delegate tasks to subagents', 'subagents'],
+    ['Browser checks and web search', 'helpers'],
+    ['Compare skill evaluations', 'evaluation'],
+  ]}
+>
+  <Fragment slot="why">
+    <p>Suppose you changed how checkout handles a declined card. Use <code>review</code> to find
+      missing tests without touching the patch. Use <code>browser-testing</code> to check that
+      the customer can retry with the same cart.</p>
+    <p>Some skills also make fixes. Before you run validation, approve the edits and use an isolated
+      Git worktree so you can inspect the resulting changes separately.</p>
+  </Fragment>
+
+  <Fragment slot="how">
+    <p>In Pi, type <code>/skill:</code> followed by a name below and your request. For example:</p>
+    <pre><code>/skill:deep-dive Where do we keep the cart after a payment fails? Show me the tests.</code></pre>
+    {groups.map(({ title, skills }) => (
+      <div>
+        <h3>{title}</h3>
+        <dl>
+          {skills.map(([name, description]) => (
+            <div>
+              <dt><code>{name}</code></dt>
+              <dd>{description}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </Fragment>
+
+  <Fragment slot="start">
+    <h3>1. Install the package</h3>
+    <p>Install Git and Pi, then connect Pi to a model. Review the
+      <a href="https://github.com/matato-labs/matato-skills/blob/main/extensions/subagents/index.ts">extension code</a>
+      first because Pi runs it locally. In your terminal, run:</p>
+    <pre><code>pi install git:github.com/matato-labs/matato-skills</code></pre>
+    <h3>2. Try a read-only review</h3>
+    <p>Open Pi in a trusted repository with a small unstaged change. If Pi is already open,
+      enter <code>/reload</code>. Then enter:</p>
+    <pre><code>/skill:review Review only my unstaged change. Do not edit files.</code></pre>
+    <p>Pi should report findings or tell you it found none. Run <code>git diff</code> in your
+      terminal to confirm the patch stayed the same.</p>
+  </Fragment>
+</Guide>
+
+<style>
+  dl { margin: .75em 0 0; }
+  dl div { padding-block: .8em; border-top: 1px solid oklch(78% .012 96); }
+  dt { font-weight: 750; }
+  dd { margin: .15em 0 0; text-wrap: pretty; }
+</style>
