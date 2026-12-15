@@ -15,13 +15,13 @@ export const tools = [
   {
     name: 'Matato Testing',
     repo: 'matato-testing',
-    icon: '/matato-testing.svg',
+    icon: '/matato-testing.webp',
     description: 'Plan tests with a coding agent, then replay them without one. Check HTTP, WebSocket, and browser flows against the same saved steps.',
   },
   {
     name: 'Matato Skills',
     repo: 'matato-skills',
-    icon: '/matato-skills.svg',
+    icon: '/matato-skills.webp',
     description: 'Give Pi reusable instructions for coding tasks. Trace a design decision, review a patch, or check a browser flow with a single command.',
   },
 ] as const;
