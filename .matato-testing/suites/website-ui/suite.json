@@ -11,7 +11,7 @@
         {"id": "hero", "action": "assert_visible", "selector": {"role": "heading", "name": "Experimental coding tools."}},
         {"id": "explore", "action": "assert_visible", "selector": {"role": "link", "name": "Explore tools"}},
         {"id": "catalog", "action": "assert_visible", "selector": {"role": "heading", "name": "Our tools"}},
-        {"id": "matato-pi", "action": "assert_visible", "selector": {"role": "link", "name": "Matato Pi"}},
+        {"id": "matato", "action": "assert_visible", "selector": {"role": "link", "name": "Matato"}},
         {"id": "matis", "action": "assert_visible", "selector": {"role": "link", "name": "Matis"}},
         {"id": "matato-testing", "action": "assert_visible", "selector": {"role": "link", "name": "Matato Testing"}},
         {"id": "organization", "action": "assert_visible", "selector": {"role": "link", "name": "GitHub"}},
@@ -21,20 +21,20 @@
       ]
     },
     {
-      "id": "open-matato-pi",
-      "description": "Start at home, open Matato Pi from its card and check all four guide sections. Return via the site name. No writes or cleanup.",
+      "id": "open-matato",
+      "description": "Start at home, open Matato from its card and check all four guide sections. Return via the site name. No writes or cleanup.",
       "steps": [
         {"id": "open", "action": "navigate", "path": "/"},
         {"id": "catalog", "action": "assert_visible", "selector": {"role": "heading", "name": "Our tools"}},
-        {"id": "open-card", "action": "click", "selector": {"role": "link", "name": "Matato Pi"}},
-        {"id": "guide-path", "action": "assert_url", "path": "/matato-pi/"},
-        {"id": "guide", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato Pi"}},
+        {"id": "open-card", "action": "click", "selector": {"role": "link", "name": "Matato"}},
+        {"id": "guide-path", "action": "assert_url", "path": "/matato/"},
+        {"id": "guide", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato"}},
         {"id": "problem", "action": "assert_visible", "selector": {"role": "heading", "name": "Why explain the same job every week?"}},
         {"id": "how", "action": "assert_visible", "selector": {"role": "heading", "name": "How it works"}},
         {"id": "start", "action": "assert_visible", "selector": {"role": "heading", "name": "Get started"}},
         {"id": "last-step", "action": "assert_visible", "selector": {"role": "heading", "name": "4. Schedule a recurring task"}},
         {"id": "docs", "action": "assert_visible", "selector": {"role": "heading", "name": "Documentation"}},
-        {"id": "reference", "action": "assert_visible", "selector": {"role": "link", "name": "All Matato Pi documentation"}},
+        {"id": "reference", "action": "assert_visible", "selector": {"role": "link", "name": "All Matato documentation"}},
         {"id": "repository", "action": "assert_visible", "selector": {"role": "link", "name": "GitHub"}},
         {"id": "all-tools", "action": "assert_visible", "selector": {"role": "link", "name": "All tools"}},
         {"id": "return-home", "action": "click", "selector": {"role": "link", "name": "Matato Labs"}},
@@ -88,19 +88,19 @@
     },
     {
       "id": "guide-cycle",
-      "description": "Open Matato Pi directly. Follow each Next up link, including the last guide back to the first. No writes or cleanup.",
+      "description": "Open Matato directly. Follow each Next up link, including the last guide back to the first. No writes or cleanup.",
       "steps": [
-        {"id": "open", "action": "navigate", "path": "/matato-pi/"},
-        {"id": "first", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato Pi"}},
+        {"id": "open", "action": "navigate", "path": "/matato/"},
+        {"id": "first", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato"}},
         {"id": "next-matis", "action": "click", "selector": {"role": "link", "name": "Next up, Matis"}},
         {"id": "path-matis", "action": "assert_url", "path": "/matis/"},
         {"id": "title-matis", "action": "assert_visible", "selector": {"role": "heading", "name": "Matis"}},
         {"id": "next-matato-testing", "action": "click", "selector": {"role": "link", "name": "Next up, Matato Testing"}},
         {"id": "path-matato-testing", "action": "assert_url", "path": "/matato-testing/"},
         {"id": "title-matato-testing", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato Testing"}},
-        {"id": "next-matato-pi", "action": "click", "selector": {"role": "link", "name": "Next up, Matato Pi"}},
-        {"id": "path-matato-pi", "action": "assert_url", "path": "/matato-pi/"},
-        {"id": "title-matato-pi", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato Pi"}}
+        {"id": "next-matato", "action": "click", "selector": {"role": "link", "name": "Next up, Matato"}},
+        {"id": "path-matato", "action": "assert_url", "path": "/matato/"},
+        {"id": "title-matato", "action": "assert_visible", "selector": {"role": "heading", "name": "Matato"}}
       ]
     }
   ]
