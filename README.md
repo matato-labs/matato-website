@@ -35,7 +35,7 @@ Run commands from the website repository root.
 | Tool order, names, icons, descriptions, and documentation URLs | [tools.ts](src/tools.ts) |
 | Header, metadata, footer, and global styles | [Site.astro](src/layouts/Site.astro) and [styles.css](src/styles.css) |
 | Guide sections, documentation links, and navigation | [Guide.astro](src/layouts/Guide.astro) and [guide.css](src/guide.css) |
-| First-run examples | [Matato Pi](src/pages/matato-pi.astro), [Matis](src/pages/matis.astro), [Matato Testing](src/pages/matato-testing.astro) |
+| First-run examples | [Matato](src/pages/matato.astro), [Matis](src/pages/matis.astro), [Matato Testing](src/pages/matato-testing.astro) |
 
 Astro generates static HTML from these files. The site links to GitHub; it does not fetch project documentation during a build. Editing `docs/` changes what GitHub shows, not the HTML in a guide.
 
@@ -108,7 +108,7 @@ docs={[
 ]}
 ```
 
-For Matato Pi, this entry links to `matato-pi/blob/main/docs/automations.md` on GitHub. The layout adds the documentation index and troubleshooting links. Do not repeat them in the list.
+For Matato, this entry links to `matato/blob/main/docs/automations.md` on GitHub. The layout adds the documentation index and troubleshooting links. Do not repeat them in the list.
 
 Use the same [documentation helper](src/tools.ts) for links inside a paragraph. Keep downloads and other non-documentation links separate. For a project without a guide, see the Matato Skills link on the [home page](src/pages/index.astro).
 
@@ -135,7 +135,7 @@ Start the index with “Project name documentation” as the heading and a one-s
 - **Get started** introduces the shortest supported path to a first result. Put alternative setups in separate topics.
 - **Install** puts a tool on a machine. **Configure** sets its options. **Run** starts a process or performs a task. **Check** compares the result with an expectation.
 - A **repository** holds versioned files. A **checkout** is a local copy. State which checkout a command uses, especially when one tool analyzes or tests another project.
-- A **coding agent** can take actions on a user's behalf. Use the product's exact term for its own objects, such as a Matato Pi **bot** or a Matato Testing **scenario**.
+- A **coding agent** can take actions on a user's behalf. Use the product's exact term for its own objects, such as a Matato **bot** or a Matato Testing **scenario**.
 
 ### Write a procedure
 

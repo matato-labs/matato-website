@@ -1,0 +1,70 @@
+---
+import Guide from '../layouts/Guide.astro';
+---
+
+<Guide
+  repo="matato"
+  intro="Give each recurring task its own AI bot. Matato keeps the bot’s instructions, conversations, and schedule together in a local workspace."
+  problem="Why explain the same job every week?"
+  docs={[
+    ['Install and run Matato', 'getting-started'],
+    ['Configure bots and MCP servers', 'bots'],
+    ['Schedule tasks and receive webhooks', 'automations'],
+    ['Connect Discord or Telegram', 'channels'],
+  ]}
+>
+  <Fragment slot="why">
+    <p>Every Friday, you turn a list of changes into release notes. The changes are new, but the
+      directions are always the same: write for customers, skip internal refactors, and flag anything
+      that needs confirmation.</p>
+    <p>Save those directions once in a release bot. Next Friday, give it just the changes. A second
+      bot can review the same changes for missing tests without mixing its review into the release notes.</p>
+  </Fragment>
+
+  <Fragment slot="how">
+    <p>Matato runs on your computer as a desktop app or a private web app. It uses the Pi
+      coding agent to run each bot. The bot’s <strong>Role</strong> identifies its job, and
+      <strong>Instructions</strong> tell it how to do that job.</p>
+    <p>Try this example with a bot called <strong>Release editor</strong>:</p>
+    <div class="example">
+      <p><strong>Instructions</strong><br />Write one sentence for customers. Describe what changed
+        and what they can do now. Use only the facts I provide.</p>
+      <p><strong>Your message</strong><br />Checkout fix: a declined payment no longer clears
+        the cart. The customer can try another card.</p>
+      <p><strong>Example draft</strong><br />If your payment is declined, you can now try another
+        card without losing the items in your cart.</p>
+    </div>
+    <p>Conversations and automation settings live in a local SQLite database. Your chosen model
+      provider still processes requests. Check what you share before sending private code or customer data.</p>
+  </Fragment>
+
+  <Fragment slot="start">
+    <h3>1. Connect Pi to a model</h3>
+    <p>With Node.js 24 or newer installed, run these commands. Inside Pi, enter
+      <code>/login</code> and connect your provider. Send a short message to confirm it works,
+      then exit Pi.</p>
+    <pre><code>npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+pi</code></pre>
+
+    <h3>2. Open Matato</h3>
+    <p>Download a compatible <a href="https://github.com/matato-labs/matato/releases">desktop release</a> and open Matato.
+      To use a browser instead, close the desktop app and run <code>matato backend</code>
+      from an installation that provides the command.</p>
+    <p>For the web app, open <code>http://127.0.0.1:4000</code>. Keep it private: the API has
+      no user login. Run only one app at a time against the same data directory.</p>
+
+    <h3>3. Create your first bot</h3>
+    <p>Choose <strong>Create a bot</strong>. Enter a name, paste the instructions above, and
+      select a model your provider supports. Choose <strong>Save bot</strong>.
+      Open the bot in <strong>Conversations</strong> and send the checkout example. Check that the draft describes the retry
+      without inventing a refund or a successful payment.</p>
+
+    <h3>4. Schedule a recurring task</h3>
+    <p>Choose <strong>New automation</strong> for this bot. Name it “Friday release check,”
+      choose <strong>Every week</strong>, and set Friday and a time. Check the displayed time zone.</p>
+    <p>Each run starts without prior chat history. The result appears in the bot’s conversation. Include the inputs in the automation prompt or tell
+      the bot where it can read them. For a first run, reuse the checkout example. Select
+      <strong>Enabled</strong>, save, and leave the app running at the scheduled time.</p>
+    <p>Once the draft is useful, you can connect Discord or Telegram, or have another bot review it.</p>
+  </Fragment>
+</Guide>

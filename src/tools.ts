@@ -1,9 +1,9 @@
 export const github = 'https://github.com/matato-labs';
 export const tools = [
   {
-    name: 'Matato Pi',
-    repo: 'matato-pi',
-    icon: '/matato-pi.webp',
+    name: 'Matato',
+    repo: 'matato',
+    icon: '/matato.webp',
     description: 'Build a team of AI bots in a local Pi workspace. Give each bot a role, schedule recurring tasks, and connect them to Discord or Telegram.',
   },
   {
